@@ -31,13 +31,13 @@ O repositório reúne duas práticas em **Python** utilizando o padrão **MPI (*
 
 ## Funcionamento dos códigos
 
-### Prática 3 — Memória distribuída
+### Prática 3 - Memória distribuída
 1. O `rank 0` cria a sequência de `0` até `n - 1` (padrão `12`) e aplica distribuição cíclica (`valores[rank::quantidade_processos]`).
 2. `scatter()` envia uma parcela exclusiva a cada *rank*, mantendo espaços de memória isolados.
 3. Cada processo calcula a soma local dos quadrados de seus elementos.
 4. `gather()` devolve os subtotais ao `rank 0`, que soma as parcelas (total esperado `506` para `--n 12`) e confere o resultado com o cálculo sequencial.
 
-### Prática 4 — Mensagens síncronas
+### Prática 4 - Mensagens síncronas
 1. O programa valida que exatamente `2` processos foram iniciados (`-n 2`).
 2. O `rank 0` tenta enviar um inteiro (`--valor`, padrão `21`) com `Ssend()` e mede o tempo de bloqueio.
 3. O `rank 1` aguarda o tempo definido em `--atraso` (padrão `1.0` s) com `time.sleep()` antes de chamar `Recv()`, demonstrando que `Ssend()` só retorna após o pareamento (*handshake*).
